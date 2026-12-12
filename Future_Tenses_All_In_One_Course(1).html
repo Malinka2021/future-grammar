@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Tenses Complete Course — Lessons 1 &amp; 2 + Final Test</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --error: #b91c1c;
+    --error-bg: #fef2f2;
+    --warning: #b45309;
+    --warning-bg: #fffbeb;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+    color: white;
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  header p {
+    margin: 3px 0 0;
+    font-size: 0.88rem;
+    opacity: 0.92;
+  }
+  .status-pill {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .status-pill.warning { background: #d97706; border-color: #fde68a; }
+  .status-pill.danger { background: #dc2626; border-color: #fecaca; }
+
+  .container {
+    max-width: 980px;
+    margin: 22px auto 52px;
+    padding: 0 16px;
+  }
+
+  /* Top Module Tabs */
+  .module-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 680px) {
+    .module-tabs { grid-template-columns: 1fr; }
+  }
+  .mod-tab {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .mod-tab:hover { border-color: #93c5fd; }
+  .mod-tab.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .mod-tab.completed {
+    border-color: #4ade80;
+    background: var(--success-bg);
+  }
+  .mod-kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .mod-tab.active .mod-kicker { color: var(--primary); }
+  .mod-tab.completed .mod-kicker { color: var(--success); }
+  .mod-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 3px;
+    color: #0f172a;
+  }
+  .mod-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Sub-section Stepper */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) {
+    .stepper { grid-template-columns: repeat(2, 1fr); }
+  }
+  .step-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .step-btn:hover { border-color: #93c5fd; }
+  .step-btn.active { border-color: var(--primary); background: var(--primary-light); }
+  .step-btn.passed { border-color: #4ade80; background: var(--success-bg); }
+  .step-num {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .step-btn.active .step-num { color: var(--primary); }
+  .step-btn.passed .step-num { color: var(--success); }
+  .step-title { font-weight: 700; font-size: 0.9rem; margin-top: 2px; }
+
+  /* Cards & Grammar Styling */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .section-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  h2 { margin: 0 0 6px; font-size: 1.45rem; color: #0f172a; }
+  .et-subtitle { color: var(--accent); font-weight: 600; font-size: 1rem; margin-bottom: 16px; }
+
+  .rule-block {
+    border-left: 4px solid var(--primary);
+    background: #f8fafc;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 15px;
+  }
+  .rule-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+  .rule-et { color: #0f766e; font-weight: 600; font-size: 0.94rem; margin-bottom: 8px; }
+  .example-pair {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    font-size: 0.93rem;
+  }
+  .example-en { font-weight: 600; color: #1e293b; }
+  .example-et { color: #475569; font-style: italic; font-size: 0.89rem; }
+
+  table.grammar-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 0.91rem;
+  }
+  table.grammar-table th { background: #1e3a8a; color: white; text-align: left; padding: 10px 12px; }
+  table.grammar-table td { border: 1px solid var(--border); padding: 9px 12px; vertical-align: top; }
+  table.grammar-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .time-markers {
+    background: var(--accent-light);
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 14px;
+  }
+  .time-markers strong { color: #0f766e; }
+
+  .warning-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 0.93rem;
+  }
+
+  /* Quiz Styling */
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .quiz-header h3 { margin: 0; font-size: 1.2rem; }
+  .quiz-meta { font-size: 0.85rem; color: var(--muted); }
+
+  .question-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    background: #fcfdff;
+  }
+  .question-item.q-correct { border-color: #4ade80; background: var(--success-bg); }
+  .question-item.q-incorrect { border-color: #f87171; background: var(--error-bg); }
+  .q-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .q-prompt { font-weight: 600; font-size: 1rem; color: #0f172a; }
+  .q-tag { font-size: 0.74rem; font-weight: 600; color: var(--muted); background: #f1f5f9; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+  .options-list { display: grid; gap: 8px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.94rem;
+  }
+  .option-label:hover { border-color: var(--primary); background: #f1f5f9; }
+  .option-label input[type="radio"] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+  .q-feedback { margin-top: 9px; font-size: 0.89rem; font-weight: 600; display: none; }
+  .q-feedback.visible { display: block; }
+  .q-feedback.ok { color: var(--success); }
+  .q-feedback.bad { color: var(--error); }
+
+  .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+  .btn {
+    padding: 11px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #1e3a8a; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-success { background: #15803d; color: white; }
+  .btn-success:hover { background: #166534; }
+
+  .result-banner {
+    margin-top: 16px;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: none;
+  }
+  .result-banner.visible { display: block; }
+  .result-banner.pass { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
+  .result-banner.fail { background: var(--warning-bg); border: 1px solid #fde68a; color: var(--warning); }
+
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+  .intro-box { text-align: center; padding: 32px 24px; }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 680px;
+    margin: 20px auto 24px;
+    text-align: left;
+  }
+  @media (max-width: 640px) { .rules-grid { grid-template-columns: 1fr; } }
+  .rule-tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .rule-tile strong { display: block; color: var(--primary); font-size: 1.02rem; }
+  .rule-tile span { font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Future Tenses — Complete Interactive Study Pack</h1>
+      <p>Lessons 1 &amp; 2 (Estonian Translations + Self-Checks) &amp; Timed Final Test</p>
+    </div>
+    <div class="status-pill" id="header-pill">Lesson 1: 0/4 Passed</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Top Module Switcher -->
+  <div class="module-tabs">
+    <button class="mod-tab active" id="tab-0" onclick="switchModule(0)">
+      <div class="mod-kicker"><span>Part 1 · Study &amp; Practice</span><span id="tab-badge-0">0/4</span></div>
+      <div class="mod-title">Lesson 1: Simple, Going To, Present &amp; Cont.</div>
+      <div class="mod-desc">4 sections · 20 self-check questions</div>
+    </button>
+    <button class="mod-tab" id="tab-1" onclick="switchModule(1)">
+      <div class="mod-kicker"><span>Part 2 · Study &amp; Practice</span><span id="tab-badge-1">0/4</span></div>
+      <div class="mod-title">Lesson 2: Perfect, Perf. Cont. &amp; Time Clauses</div>
+      <div class="mod-desc">4 sections · 20 self-check questions</div>
+    </button>
+    <button class="mod-tab" id="tab-2" onclick="switchModule(2)">
+      <div class="mod-kicker"><span>Part 3 · Final Assessment</span><span id="tab-badge-2">20 Min</span></div>
+      <div class="mod-title">Final Mixed Review Test</div>
+      <div class="mod-desc">20 shuffled questions · 20:00 timer</div>
+    </button>
+  </div>
+
+  <!-- Dynamic Workspace -->
+  <div id="workspace"></div>
+
+</div>
+
+<script>
+const LESSON1_SECTIONS = [
+  {
+    id: 0,
+    title: "1. Future Simple (will + verb)",
+    etTitle: "Lihttulevik — moodustamine ja kasutamine",
+    studyHtml: `
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Vorm / Form</th>
+            <th>Moodustamine / Structure</th>
+            <th>Näide / Example &amp; Tõlge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jaatav (+)</strong><br>Affirmative</td>
+            <td>Subject + <strong>will ('ll)</strong> + I põhivorm</td>
+            <td>She <strong>will ('ll) move</strong> to London.<br><em>Ta kolib ilmselt Londonisse.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eitav (–)</strong><br>Negative</td>
+            <td>Subject + <strong>will not (won't)</strong> + I põhivorm</td>
+            <td>I'm sure he <strong>won't phone</strong> us.<br><em>Ma olen kindel, et ta ei helista meile.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Küsiv (?)</strong><br>Question</td>
+            <td><strong>Will / Shall</strong> + Subject + I põhivorm?</td>
+            <td><strong>Shall I help</strong> you? / <strong>Will you come</strong>?<br><em>Kas ma aitan sind? / Kas sa tuled?</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-block">
+        <div class="rule-title">1. Predictions (without concrete physical evidence)</div>
+        <div class="rule-et">Ennustused — tavaliselt verbidega <em>think, believe, expect</em> ja väljenditega <em>be sure, be afraid</em>, adverbidega <em>probably, perhaps, certainly</em>:</div>
+        <div class="example-pair">
+          <div class="example-en">She’ll probably move to London.</div>
+          <div class="example-et">Ta kolib ilmselt Londonisse.</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">2. On-the-spot decisions &amp; offers</div>
+        <div class="rule-et">Hetkeotsused ja pakkumised (otsus sünnib rääkimise hetkel):</div>
+        <div class="example-pair">
+          <div class="example-en">It’s raining. I’ll go and bring the clothes in.</div>
+          <div class="example-et">Sajab vihma. Ma lähen ja toon pesu tuppa.</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">3. Inevitable future events beyond our control</div>
+        <div class="rule-et">Sündmused, mida me ei saa kontrollida ja mis vältimatult toimuvad:</div>
+        <div class="example-pair">
+          <div class="example-en">She’ll have her baby in August.</div>
+          <div class="example-et">Tal sünnib laps augustis.</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">4. Promises, warnings, offers, requests, hopes, threats</div>
+        <div class="rule-et">Lubadused, hoiatused, pakkumised, palved, lootused, ähvardused (sõnadega <em>promise, expect, hope, believe</em> jne):</div>
+        <div class="example-pair">
+          <div class="example-en">I’ll write when I get there. / Shall I help you? / I’m sure he won’t phone us.</div>
+          <div class="example-et">Ma kirjutan, kui sinna jõuan. / Kas ma aitan sind? / Olen kindel, et ta ei helista meile.</div>
+        </div>
+      </div>
+
+      <div class="time-markers">
+        <strong>Ajamäärused (Time Expressions — Future Simple &amp; Going-to Future):</strong><br>
+        <em>tomorrow</em> (homme), <em>the day after tomorrow</em> (ülehomme), <em>tonight</em> (täna õhtul), <em>soon</em> (varsti), <em>next week/month/year</em> (järgmisel nädalal/kuul/aastal), <em>in a week/month/year</em> (nädala/kuu/aasta pärast), <em>in two/three days/weeks</em> (kahe/kolme päeva/nädala pärast).
+      </div>
+    `,
+    questions: [
+      {
+        id: "s1q1",
+        prompt: "Look! The phone is ringing. — Don't worry, I _______ it.",
+        options: [
+          { text: "will answer", correct: true },
+          { text: "answer", correct: false },
+          { text: "am answering", correct: false },
+          { text: "answered", correct: false }
+        ],
+        explanation: "Hetkeotsus (on-the-spot decision) rääkimise hetkel -> Future Simple (will answer)."
+      },
+      {
+        id: "s1q2",
+        prompt: "I promise I _______ anyone your secret.",
+        options: [
+          { text: "am not telling", correct: false },
+          { text: "don't tell", correct: false },
+          { text: "won't tell", correct: true },
+          { text: "not will tell", correct: false }
+        ],
+        explanation: "Lubadus (promise) -> Future Simple eitav vorm (won't tell)."
+      },
+      {
+        id: "s1q3",
+        prompt: "My grandmother _______ 80 years old next month.",
+        options: [
+          { text: "is being", correct: false },
+          { text: "will be", correct: true },
+          { text: "is", correct: false },
+          { text: "shall be", correct: false }
+        ],
+        explanation: "Sündmus, mida me ei saa kontrollida ja mis vältimatult toimub -> Future Simple (will be)."
+      },
+      {
+        id: "s1q4",
+        prompt: "Those bags look really heavy. _______ I carry one for you?",
+        options: [
+          { text: "Will", correct: false },
+          { text: "Do", correct: false },
+          { text: "Am", correct: false },
+          { text: "Shall", correct: true }
+        ],
+        explanation: "Viisakas pakkumine (offer) esimeses isikus (I / we) -> Shall I carry...?"
+      },
+      {
+        id: "s1q5",
+        prompt: "I think our team _______ the championship this year.",
+        options: [
+          { text: "wins", correct: false },
+          { text: "is winning", correct: false },
+          { text: "will win", correct: true },
+          { text: "won", correct: false }
+        ],
+        explanation: "Isiklik arvamus ja ennustus väljendiga 'I think' -> Future Simple (will win)."
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "2. Be Going To",
+    etTitle: "Kavatsema — plaanid ja tõenditel põhinevad ennustused",
+    studyHtml: `
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Vorm / Form</th>
+            <th>Moodustamine / Structure</th>
+            <th>Näide / Example &amp; Tõlge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jaatav (+)</strong><br>Affirmative</td>
+            <td><strong>am / is / are + going to</strong> + I põhivorm</td>
+            <td>I<strong>’m going to become</strong> a famous pianist.<br><em>Ma kavatsen saada kuulsaks pianistiks.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eitav (–)</strong><br>Negative</td>
+            <td><strong>am not / isn't / aren't + going to</strong> + I põhivorm</td>
+            <td>They <strong>aren't going to buy</strong> that car.<br><em>Nad ei kavatse seda autot osta.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Küsiv (?)</strong><br>Question</td>
+            <td><strong>Am / Is / Are</strong> + Subject + <strong>going to</strong> + I põhivorm?</td>
+            <td><strong>Are you going to invite</strong> everyone?<br><em>Kas sa kavatsed kõik külla kutsuda?</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-block">
+        <div class="rule-title">1. Future plans, intentions, and ambitions</div>
+        <div class="rule-et">Plaanid, kavatsused, ambitsioonid tulevikuks (otsus on tehtud juba varem):</div>
+        <div class="example-pair">
+          <div class="example-en">I’m going to become a famous pianist one day.</div>
+          <div class="example-et">Ma kavatsen ühel päeval kuulsaks pianistiks saada.</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">They are going to get married in three months.</div>
+          <div class="example-et">Nad kavatsevad kolme kuu pärast abielluda. (Ettekavatsetud tegevus lähitulevikus)</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">2. Predictions based on present evidence</div>
+        <div class="rule-et">Ennustused mingite olemasolevate tõendite põhjal (me näeme või tunneme märke praegu):</div>
+        <div class="example-pair">
+          <div class="example-en">There are a lot of clouds in the sky. It’s going to rain.</div>
+          <div class="example-et">Taevas on palju pilvi. Hakkab vihma sadama.</div>
+        </div>
+      </div>
+
+      <div class="rule-block" style="border-left-color: #0f766e;">
+        <div class="rule-title">Contrast: Be going to vs. Will</div>
+        <div class="rule-et"><em>Be going to</em> kasutatakse, et rääkida, mida me kavatseme teha, ja <em>will</em>, et anda detaile või lisada kommentaare:</div>
+        <div class="example-pair">
+          <div class="example-en">I’m going to have a party next week. I’ll invite all my new friends. — That’ll be great!</div>
+          <div class="example-et">Ma kavatsen järgmisel nädalal peo korraldada. Ma kutsun kõik oma uued sõbrad. — See saab tore olema!</div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: "s2q1",
+        prompt: "Look at those dark black clouds! It _______ very soon.",
+        options: [
+          { text: "will rain", correct: false },
+          { text: "is going to rain", correct: true },
+          { text: "rains", correct: false },
+          { text: "shall rain", correct: false }
+        ],
+        explanation: "Ennustus olemasolevate tõendite põhjal (tumedad pilved taevas) -> is going to rain."
+      },
+      {
+        id: "s2q2",
+        prompt: "Sarah has saved enough money because she _______ a new laptop next month.",
+        options: [
+          { text: "buys", correct: false },
+          { text: "will be buying", correct: false },
+          { text: "is going to buy", correct: true },
+          { text: "shall buy", correct: false }
+        ],
+        explanation: "Varasemalt tehtud plaan ja kavatsus (on juba raha kogunud) -> is going to buy."
+      },
+      {
+        id: "s2q3",
+        prompt: "Watch out! That glass is on the edge of the table — it _______!",
+        options: [
+          { text: "falls", correct: false },
+          { text: "is going to fall", correct: true },
+          { text: "shall fall", correct: false },
+          { text: "fell", correct: false }
+        ],
+        explanation: "Vahetu oht ja nähtav tõend praegusel hetkel -> is going to fall."
+      },
+      {
+        id: "s2q4",
+        prompt: "We _______ redecorate the living room this weekend; we already bought the paint.",
+        options: [
+          { text: "are going to", correct: true },
+          { text: "will", correct: false },
+          { text: "shall", correct: false },
+          { text: "going to", correct: false }
+        ],
+        explanation: "Ettekavatsetud tegevus lähitulevikus (värv on juba ostetud) -> are going to."
+      },
+      {
+        id: "s2q5",
+        prompt: "A: 'I'm going to organise a charity concert.' B: 'Sounds amazing! I _______ help you sell tickets.'",
+        options: [
+          { text: "am going to", correct: false },
+          { text: "am", correct: false },
+          { text: "will", correct: true },
+          { text: "was going to", correct: false }
+        ],
+        explanation: "Kavatsusest räägitakse 'be going to' abil, kuid spontaanne reaktsioon ja pakkumine kasutab 'will'."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "3. Present Tenses with Future Meaning",
+    etTitle: "Oleviku ajavormid tuleviku tähenduses (Present Continuous & Present Simple)",
+    studyHtml: `
+      <div class="rule-block">
+        <div class="rule-title">1. Present Continuous (am / is / are + verb-ing) — Fixed Arrangements</div>
+        <div class="rule-et">Kindlad kokkulepped ja lähituleviku plaanid, mille aeg ja/või koht on juba kokku lepitud (nt kalendris kirjas, piletid ostetud):</div>
+        <div class="example-pair">
+          <div class="example-en">We are flying to Tallinn tomorrow morning at 8:30.</div>
+          <div class="example-et">Me lendame homme hommikul kell 8:30 Tallinnasse. (Piletid on olemas, kindel kokkulepe)</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">I’m meeting my dentist at 4 pm today.</div>
+          <div class="example-et">Ma kohtun täna kell 16:00 oma hambaarstiga. (Aeg on broneeritud)</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">2. Present Simple (I põhivorm / -s) — Timetables &amp; Schedules</div>
+        <div class="rule-et">Sõiduplaanid, tunniplaanid, kinokavad ja ametlikud ajakavad, mis ei sõltu meist endist:</div>
+        <div class="example-pair">
+          <div class="example-en">The train leaves at 17:15 from platform 2.</div>
+          <div class="example-et">Rong väljub kell 17:15 teiselt platvormilt. (Sõiduplaan)</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">Our English lesson starts at 9 o'clock tomorrow.</div>
+          <div class="example-et">Meie inglise keele tund algab homme kell 9. (Tunniplaan)</div>
+        </div>
+      </div>
+
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Ajavorm / Tense</th>
+            <th>Kasutus / Use</th>
+            <th>Võrdlusnäide / Comparison</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Present Continuous</strong></td>
+            <td>Isiklik kindel kokkulepe (aeg/koht kokku lepitud)</td>
+            <td>I<strong>'m seeing</strong> Anna tonight at 7.<br><em>Ma kohtun täna õhtul kell 7 Annaga.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Present Simple</strong></td>
+            <td>Ametlik sõiduplaan, programm, ajakava</td>
+            <td>The concert <strong>begins</strong> at 8 pm.<br><em>Kontsert algab kell 20:00.</em></td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+    questions: [
+      {
+        id: "s3q1",
+        prompt: "According to the timetable, the last bus to Tartu _______ at 22:30.",
+        options: [
+          { text: "is leaving", correct: false },
+          { text: "leaves", correct: true },
+          { text: "shall leave", correct: false },
+          { text: "will be leaving", correct: false }
+        ],
+        explanation: "Ametlik sõiduplaan (timetable) -> Present Simple (leaves)."
+      },
+      {
+        id: "s3q2",
+        prompt: "I can't join you on Friday evening because I _______ dinner with my parents at 7 pm.",
+        options: [
+          { text: "have", correct: false },
+          { text: "will have", correct: false },
+          { text: "am having", correct: true },
+          { text: "had", correct: false }
+        ],
+        explanation: "Kindel isiklik kokkulepe kindlal kellaajal -> Present Continuous (am having)."
+      },
+      {
+        id: "s3q3",
+        prompt: "What time _______ the film _______ tonight?",
+        options: [
+          { text: "does / start", correct: true },
+          { text: "is / starting", correct: false },
+          { text: "will / started", correct: false },
+          { text: "do / starts", correct: false }
+        ],
+        explanation: "Kinokava ja ametlik algusaeg -> Present Simple küsimus (does ... start)."
+      },
+      {
+        id: "s3q4",
+        prompt: "Everything is arranged! They _______ to Spain on Saturday morning.",
+        options: [
+          { text: "fly", correct: false },
+          { text: "are flying", correct: true },
+          { text: "will have flown", correct: false },
+          { text: "flew", correct: false }
+        ],
+        explanation: "Kõik on juba korraldatud ja kokku lepitud (fixed arrangement) -> Present Continuous (are flying)."
+      },
+      {
+        id: "s3q5",
+        prompt: "The new semester at the university _______ on September 1st.",
+        options: [
+          { text: "is starting", correct: false },
+          { text: "shall start", correct: false },
+          { text: "starts", correct: true },
+          { text: "starting", correct: false }
+        ],
+        explanation: "Ametlik õppekalender ja ajakava -> Present Simple (starts)."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "4. Future Continuous (will be + verb-ing)",
+    etTitle: "Kestev tulevik — tegevus tuleviku hetkel, rutiin ja viisakad küsimused",
+    studyHtml: `
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Vorm / Form</th>
+            <th>Moodustamine / Structure</th>
+            <th>Näide / Example &amp; Tõlge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jaatav (+)</strong><br>Affirmative</td>
+            <td>Subject + <strong>will be + verb-ing</strong></td>
+            <td>At 8 pm tomorrow, I <strong>will be watching</strong> a film.<br><em>Homme kell 20:00 vaatan ma (parajasti) filmi.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eitav (–)</strong><br>Negative</td>
+            <td>Subject + <strong>won't be + verb-ing</strong></td>
+            <td>She <strong>won't be working</strong> next Monday.<br><em>Ta ei tööta järgmisel esmaspäeval.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Küsiv (?)</strong><br>Question</td>
+            <td><strong>Will</strong> + Subject + <strong>be + verb-ing</strong>?</td>
+            <td><strong>Will you be using</strong> the car tonight?<br><em>Kas sa kasutad täna õhtul autot?</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-block">
+        <div class="rule-title">1. Action in progress at a specific moment or period in the future</div>
+        <div class="rule-et">Tulevikus teatud momendil või ajaperioodil parajasti toimuv (pooleliolev) tegevus:</div>
+        <div class="example-pair">
+          <div class="example-en">This time tomorrow, we will be lying on the beach in Greece.</div>
+          <div class="example-et">Homme samal ajal lesime me Kreekas rannas.</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">2. Action that will definitely happen as a result of routine or arrangement</div>
+        <div class="rule-et">Kasutatakse tegevuse jaoks, mis kindlasti toimub tulevikus, kui see on rutiini või tavapärase kokkuleppe tulemus:</div>
+        <div class="example-pair">
+          <div class="example-en">I’ll be seeing Mark at the office tomorrow, so I can give him your message.</div>
+          <div class="example-et">Ma näen Marki homme nagunii kontoris (tavaline töörutiin), nii et võin talle su teate edasi anda.</div>
+        </div>
+      </div>
+
+      <div class="rule-block">
+        <div class="rule-title">3. Polite questions about someone's near-future plans</div>
+        <div class="rule-et">Et viisakalt küsida kellegi lähitulevikuplaanide kohta (et teada saada, kas meie soovid ühtivad nende plaanidega):</div>
+        <div class="example-pair">
+          <div class="example-en">Will you be going past the post office? Could you post this letter for me?</div>
+          <div class="example-et">Kas sa lähed (nagunii) postkontorist mööda? Kas saaksid selle kirja minu eest posti panna?</div>
+        </div>
+      </div>
+    `,
+    questions: [
+      {
+        id: "s4q1",
+        prompt: "Don't call me between 7 and 8 pm tonight — I _______ dinner with my family then.",
+        options: [
+          { text: "will have", correct: false },
+          { text: "will be having", correct: true },
+          { text: "have", correct: false },
+          { text: "had", correct: false }
+        ],
+        explanation: "Kindlal tuleviku ajaperioodil (kell 19–20) parajasti toimuv tegevus -> Future Continuous (will be having)."
+      },
+      {
+        id: "s4q2",
+        prompt: "_______ you _______ your bicycle this afternoon? If not, could I borrow it?",
+        options: [
+          { text: "Will / be using", correct: true },
+          { text: "Do / use", correct: false },
+          { text: "Will / used", correct: false },
+          { text: "Are / use", correct: false }
+        ],
+        explanation: "Viisakas küsimus kellegi lähitulevikuplaanide kohta, et uurida, kas meie soov ühtib -> Will you be using...?"
+      },
+      {
+        id: "s4q3",
+        prompt: "This time next week, our class _______ the final exam.",
+        options: [
+          { text: "takes", correct: false },
+          { text: "took", correct: false },
+          { text: "will be taking", correct: true },
+          { text: "will taken", correct: false }
+        ],
+        explanation: "Tulevikus teatud momendil ('This time next week') pooleliolev tegevus -> will be taking."
+      },
+      {
+        id: "s4q4",
+        prompt: "I _______ Emma at our weekly tennis practice on Thursday, so I'll ask her then.",
+        options: [
+          { text: "see", correct: false },
+          { text: "will be seeing", correct: true },
+          { text: "saw", correct: false },
+          { text: "am see", correct: false }
+        ],
+        explanation: "Tegevus, mis toimub kindlasti tavapärase rutiini tulemusel (iganädalane trenn) -> will be seeing."
+      },
+      {
+        id: "s4q5",
+        prompt: "At midnight on New Year's Eve, people all over the city _______ fireworks.",
+        options: [
+          { text: "watch", correct: false },
+          { text: "watched", correct: false },
+          { text: "will have watch", correct: false },
+          { text: "will be watching", correct: true }
+        ],
+        explanation: "Tulevikus konkreetsel hetkel (keskööl) toimuv tegevus -> will be watching."
+      }
+    ]
+  }
+];
+const LESSON2_SECTIONS = [
+  {
+    id: 0,
+    title: "1. Future Perfect (will have + III põhivorm / -ed)",
+    etTitle: "Ennetulevik — tegevus, mis lõpeb enne teatud momenti tulevikus",
+    studyHtml: `
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Vorm / Form</th>
+            <th>Moodustamine / Structure</th>
+            <th>Näide / Example &amp; Tõlge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jaatav (+)</strong><br>Affirmative</td>
+            <td>Subject + <strong>will have ('ll have)</strong> + III põhivorm (-ed)</td>
+            <td>I<strong>’ll have finished</strong> my work by Sunday.<br><em>Ma olen oma töö pühapäevaks lõpetanud.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eitav (–)</strong><br>Negative</td>
+            <td>Subject + <strong>will not have (won't have)</strong> + III põhivorm (-ed)</td>
+            <td>She <strong>won't have arrived</strong> until 9 pm.<br><em>Ta ei ole enne kella 21 kohale jõudnud.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Küsiv (?)</strong><br>Question</td>
+            <td><strong>Will</strong> + Subject + <strong>have</strong> + III põhivorm (-ed)?</td>
+            <td><strong>Will you have read</strong> the book by tomorrow?<br><em>Kas sa oled selle raamatu homseks läbi lugenud?</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-block">
+        <div class="rule-title">Action completed before a stated future time or another future action</div>
+        <div class="rule-et">Tegevus, mis lõpeb enne teatud momenti või teist tegevust tulevikus (rõhutatakse tulemust ja lõpetatust):</div>
+        <div class="example-pair">
+          <div class="example-en">I’ll have finished my work by Sunday.</div>
+          <div class="example-et">Ma olen oma töö pühapäevaks valmis saanud / lõpetanud.</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">They will have built the new bridge by the end of next year.</div>
+          <div class="example-et">Nad on uue silla järgmise aasta lõpuks valmis ehitanud.</div>
+        </div>
+      </div>
+
+      <div class="time-markers">
+        <strong>Ajamäärused (Time Expressions — Future Perfect):</strong><br>
+        <em>before</em> (enne), <em>by</em> (kelleks/milleks ajaks, nt <em>by Sunday, by 5 o'clock</em>), <em>by then</em> (selleks ajaks), <em>by the time</em> (selleks ajaks, kui), <em>until / till</em> (kuni — <strong>kasutatakse ainult eitavas lauses!</strong>).
+      </div>
+
+      <div class="warning-note">
+        <strong>Pane tähele!</strong> Sõnu <em>until / till</em> kasutatakse Future Perfect ajavormiga <strong>ainult eitavas lauses</strong>:<br>
+        <em>We <strong>won't have finished</strong> the report <strong>until</strong> Friday.</em> (Me ei saa aruannet enne reedet valmis.)
+      </div>
+    `,
+    questions: [
+      {
+        id: "s1q1",
+        prompt: "Don't worry, I _______ all the emails by 4 o'clock this afternoon.",
+        options: [
+          { text: "will have answered", correct: true },
+          { text: "will answer", correct: false },
+          { text: "answer", correct: false },
+          { text: "have answered", correct: false }
+        ],
+        explanation: "Tegevus lõpeb enne kindlat tulevikuhetke ('by 4 o'clock') -> Future Perfect (will have answered)."
+      },
+      {
+        id: "s1q2",
+        prompt: "She _______ her university degree by next June.",
+        options: [
+          { text: "completes", correct: false },
+          { text: "will be complete", correct: false },
+          { text: "will have completed", correct: true },
+          { text: "completed", correct: false }
+        ],
+        explanation: "Ajamäärus 'by next June' näitab tegevuse lõpetatust enne seda tähtaega -> will have completed."
+      },
+      {
+        id: "s1q3",
+        prompt: "The builders _______ the roof until next Monday because of the bad weather.",
+        options: [
+          { text: "will have repaired", correct: false },
+          { text: "won't have repaired", correct: true },
+          { text: "don't repair", correct: false },
+          { text: "aren't repairing", correct: false }
+        ],
+        explanation: "Ajamäärust 'until' kasutatakse Future Perfect ajavormiga ainult eitavas lauses -> won't have repaired."
+      },
+      {
+        id: "s1q4",
+        prompt: "_______ you _______ packing your suitcases by the time the taxi arrives?",
+        options: [
+          { text: "Do / finish", correct: false },
+          { text: "Are / finishing", correct: false },
+          { text: "Will / have finish", correct: false },
+          { text: "Will / have finished", correct: true }
+        ],
+        explanation: "Küsiv vorm: Will + Subject + have + III põhivorm (-ed) -> Will you have finished...?"
+      },
+      {
+        id: "s1q5",
+        prompt: "By the end of the week, we _______ over 1,000 kilometres.",
+        options: [
+          { text: "will drive", correct: false },
+          { text: "drive", correct: false },
+          { text: "will have driven", correct: true },
+          { text: "will have drove", correct: false }
+        ],
+        explanation: "Tulemus ('over 1,000 kilometres') teatud ajaks tulevikus ('by the end of the week') -> will have driven."
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "2. Future Perfect Continuous (will have been + verb-ing)",
+    etTitle: "Kestev ennetulevik — tegevuse kestvus teatud momendini tulevikus",
+    studyHtml: `
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Vorm / Form</th>
+            <th>Moodustamine / Structure</th>
+            <th>Näide / Example &amp; Tõlge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jaatav (+)</strong><br>Affirmative</td>
+            <td>Subject + <strong>will have been + verb-ing</strong></td>
+            <td>By the end of June he <strong>will have been living</strong> here for 2 years.<br><em>Juuni lõpuks on ta siin elanud juba 2 aastat.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Eitav (–)</strong><br>Negative</td>
+            <td>Subject + <strong>won't have been + verb-ing</strong></td>
+            <td>They <strong>won't have been working</strong> here for long.<br><em>Nad ei ole siin veel kaua töötanud.</em></td>
+          </tr>
+          <tr>
+            <td><strong>Küsiv (?)</strong><br>Question</td>
+            <td><strong>Will</strong> + Subject + <strong>have been + verb-ing</strong>?</td>
+            <td>How long <strong>will you have been studying</strong> English by next year?<br><em>Kui kaua sa oled järgmiseks aastaks inglise keelt õppinud?</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-block">
+        <div class="rule-title">Duration of an action up to a certain time in the future</div>
+        <div class="rule-et">Tegevus, mis kestab teatud momendini tulevikus. <strong>Rõhutatakse tegevuse kestvust</strong> (kui kaua miski on kestnud):</div>
+        <div class="example-pair">
+          <div class="example-en">By the end of June he will have been living here for 2 years.</div>
+          <div class="example-et">Juuni lõpuks on ta siin elanud 2 aastat. (Rõhk kestvusel: <em>for 2 years</em>)</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">At 6 pm, I will have been waiting for three hours.</div>
+          <div class="example-et">Kell 18:00 olen ma oodanud juba kolm tundi.</div>
+        </div>
+      </div>
+
+      <div class="time-markers">
+        <strong>Ajamäärused (Time Expressions — Future Perfect Continuous):</strong><br>
+        Kasutatakse peaaegu alati koos kahe ajamäärusega: <strong><em>by ...</em></strong> (mis hetkeks tulevikus) + <strong><em>for ...</em></strong> (kui kaua tegevus on kestnud).<br>
+        Näide: <em><strong>By</strong> next month, she will have been teaching at this school <strong>for</strong> ten years.</em>
+      </div>
+
+      <div class="warning-note">
+        <strong>Pea meeles!</strong> Olekut väljendavate verbidega (<em>stative verbs</em>: <em>know, be, have, love, own</em> jne) ei kasutata kestvat vormi (<em>-ing</em>), vaid tavalist <strong>Future Perfect</strong> vormi:<br>
+        <em>By May, we <strong>will have known</strong> each other for five years.</em> (Mitte: <s>will have been knowing</s>)
+      </div>
+    `,
+    questions: [
+      {
+        id: "s2q1",
+        prompt: "By the end of June, he _______ in Tallinn for two years.",
+        options: [
+          { text: "will live", correct: false },
+          { text: "will have been living", correct: true },
+          { text: "is living", correct: false },
+          { text: "will be lived", correct: false }
+        ],
+        explanation: "Kombinatsioon 'By the end of June' + 'for two years' rõhutab kestvust tulevikuhetkeni -> will have been living."
+      },
+      {
+        id: "s2q2",
+        prompt: "By 8 o'clock tonight, Sarah _______ on her essay for six hours straight!",
+        options: [
+          { text: "will work", correct: false },
+          { text: "works", correct: false },
+          { text: "will have been working", correct: true },
+          { text: "has been working", correct: false }
+        ],
+        explanation: "Tegevus kestab kindla tulevikuhetkeni ('By 8 o'clock') ja rõhutatakse kestvust ('for six hours') -> will have been working."
+      },
+      {
+        id: "s2q3",
+        prompt: "Next month, my parents _______ married for 25 years. (Watch out for stative verb 'be'!)",
+        options: [
+          { text: "will have been being", correct: false },
+          { text: "will have been", correct: true },
+          { text: "will be being", correct: false },
+          { text: "are", correct: false }
+        ],
+        explanation: "'Be' on olekuverb (stative verb), seega kasutame Future Perfect vormi -> will have been."
+      },
+      {
+        id: "s2q4",
+        prompt: "How long _______ you _______ for this company by the time you retire?",
+        options: [
+          { text: "will / have been working", correct: true },
+          { text: "do / work", correct: false },
+          { text: "will / be work", correct: false },
+          { text: "are / working", correct: false }
+        ],
+        explanation: "Küsimus tegevuse kestvuse kohta ('How long...') tulevikuhetkeni -> Will you have been working...?"
+      },
+      {
+        id: "s2q5",
+        prompt: "By the time the train finally arrives, we _______ on the cold platform for over an hour.",
+        options: [
+          { text: "wait", correct: false },
+          { text: "will wait", correct: false },
+          { text: "will have waited", correct: false },
+          { text: "will have been waiting", correct: true }
+        ],
+        explanation: "Kestev tegevus kuni tulevikuhetkeni koos ajamäärusega 'for over an hour' -> will have been waiting."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "3. Time Clauses with Future Tenses",
+    etTitle: "Ajaväljendid ja ajaalused (by the time, until, before)",
+    studyHtml: `
+      <div class="rule-block">
+        <div class="rule-title">Golden Rule: No 'will' in the Time Clause!</div>
+        <div class="rule-et">Kui kasutame ajaväljendeid nagu <strong><em>by the time</em></strong>, <strong><em>until</em></strong> või <strong><em>before</em></strong> (samuti <em>when, after, as soon as</em>), siis nende järel tuleb tavaliselt <strong>lihtolevik (Present Simple)</strong>, sest need väljendid alustavad <strong>ajaalust (time clause)</strong>.</div>
+        <div class="example-pair">
+          <div class="example-en">By the time <u>she arrives</u>, we <strong>will have finished</strong> the project.</div>
+          <div class="example-et">Selleks ajaks, kui ta kohale jõuab, oleme me projekti lõpetanud. (Siin on <em>“she arrives”</em> Present Simple ja põhilause on Future Perfect.)</div>
+        </div>
+      </div>
+
+      <div class="rule-block" style="border-left-color: #0f766e;">
+        <div class="rule-title">Main Clause: Future Perfect vs. Future Perfect Continuous</div>
+        <div class="rule-et"><strong>Põhilause (main clause)</strong> võib seejärel kasutada ennetulevikku (<em>Future Perfect</em>) või kestvat ennetulevikku (<em>Future Perfect Continuous</em>), et näidata tegevuse lõpetatust või kestvust enne teatud ajahetke:</div>
+        <div class="example-pair">
+          <div class="example-en">Before <u>he comes</u>, I <strong>will have cleaned</strong> the house.</div>
+          <div class="example-et">Enne kui ta tuleb, olen ma maja ära koristanud. (Lõpetatus -> Future Perfect)</div>
+        </div>
+        <div class="example-pair">
+          <div class="example-en">By the time <u>she finishes</u>, they <strong>will have been working</strong> for hours.</div>
+          <div class="example-et">Selleks ajaks, kui ta lõpetab, on nad juba tunde töötanud. (Kestvus -> Future Perfect Continuous)</div>
+        </div>
+      </div>
+
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Ajaalus (Time Clause)</th>
+            <th>Põhilause (Main Clause)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>By the time / Before / Until / When</strong> + <strong>Present Simple</strong><br><em>(NB! Mitte kunagi 'will'!)</em></td>
+            <td><strong>Future Perfect</strong> (lõpetatud tegevus)<br>või<br><strong>Future Perfect Continuous</strong> (kestev tegevus + <em>for</em>)</td>
+          </tr>
+        </tbody>
+      </table>
+    `,
+    questions: [
+      {
+        id: "s3q1",
+        prompt: "By the time she _______ at the airport, her flight will have already taken off.",
+        options: [
+          { text: "will arrive", correct: false },
+          { text: "arrives", correct: true },
+          { text: "will have arrived", correct: false },
+          { text: "arrived", correct: false }
+        ],
+        explanation: "Ajaaluses pärast 'By the time' kasutatakse lihtolevikku (Present Simple) -> arrives (mitte 'will arrive')."
+      },
+      {
+        id: "s3q2",
+        prompt: "Before Mark _______ home tonight, I will have cooked a delicious dinner.",
+        options: [
+          { text: "will come", correct: false },
+          { text: "came", correct: false },
+          { text: "comes", correct: true },
+          { text: "is going to come", correct: false }
+        ],
+        explanation: "Ajaaluses pärast 'Before' kasutatakse lihtolevikku (Present Simple) -> comes."
+      },
+      {
+        id: "s3q3",
+        prompt: "By the time you _______ reading that novel, I will have read two books already!",
+        options: [
+          { text: "finish", correct: true },
+          { text: "will finish", correct: false },
+          { text: "finishes", correct: false },
+          { text: "will have finished", correct: false }
+        ],
+        explanation: "Pärast 'By the time' tuleb ajaaluses Present Simple -> finish."
+      },
+      {
+        id: "s3q4",
+        prompt: "Before it _______ raining, we will have put up the tent.",
+        options: [
+          { text: "will start", correct: false },
+          { text: "started", correct: false },
+          { text: "will have started", correct: false },
+          { text: "starts", correct: true }
+        ],
+        explanation: "Pärast 'Before' tuleb ajaaluses lihtolevik (Present Simple) -> starts."
+      },
+      {
+        id: "s3q5",
+        prompt: "By the time the teacher _______ checking the tests, the students will have been waiting for an hour.",
+        options: [
+          { text: "will finish", correct: false },
+          { text: "finishes", correct: true },
+          { text: "finish", correct: false },
+          { text: "finished", correct: false }
+        ],
+        explanation: "Ajaaluses pärast 'By the time' kasutatakse lihtolevikku (Present Simple, 3. isik) -> finishes."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "4. Translation & Mixed Practice (Eesti–Inglise)",
+    etTitle: "Tõlkeharjutus ja ennetuleviku vormide eristamine",
+    studyHtml: `
+      <div class="rule-block">
+        <div class="rule-title">Näidistõlked (Model Translations from Estonian to English)</div>
+        <div class="rule-et">Võrdle eestikeelset lauset ja ingliskeelset vastet — pane tähele ajaalust ja põhilauset:</div>
+
+        <div class="example-pair">
+          <div class="example-et">1. Enne kui ta koju tuleb, olen ma juba söönud.</div>
+          <div class="example-en">→ Before he comes home, I will have eaten.</div>
+        </div>
+
+        <div class="example-pair">
+          <div class="example-et">2. Selleks ajaks, kui me kooli jõuame, on tund juba alanud.</div>
+          <div class="example-en">→ By the time we get to school, the lesson will have already started.</div>
+        </div>
+
+        <div class="example-pair">
+          <div class="example-et">3. Selleks ajaks, kui ta oma töö lõpetab, oleme me juba mitu tundi oodanud.</div>
+          <div class="example-en">→ By the time he finishes his work, we will have been waiting for several hours.</div>
+        </div>
+
+        <div class="example-pair">
+          <div class="example-et">4. Enne kui vihma hakkab sadama, oleme me telgi üles pannud.</div>
+          <div class="example-en">→ Before it starts raining, we will have put up the tent.</div>
+        </div>
+
+        <div class="example-pair">
+          <div class="example-et">5. Selleks ajaks, kui sa selle raamatu loetud saad, olen mina juba kaks lugenud.</div>
+          <div class="example-en">→ By the time you finish that book, I will have read two already.</div>
+        </div>
+      </div>
+
+      <div class="time-markers">
+        <strong>Kiire spikker valiku tegemiseks:</strong><br>
+        • Kas tegevus on <strong>lõpetatud / tulemus on käes</strong> enne mingit hetke? → <strong>Future Perfect</strong> (<em>will have + III pv</em>)<br>
+        • Kas rõhutatakse <strong>kui kaua tegevus on kestnud</strong> (<em>for two hours / for 10 years</em>) kuni mingi hetkeni? → <strong>Future Perfect Continuous</strong> (<em>will have been + -ing</em>)<br>
+        • Kas tegemist on <strong>ajaalusega</strong> (<em>before, by the time, until</em>)? → <strong>Present Simple</strong>!
+      </div>
+    `,
+    questions: [
+      {
+        id: "s4q1",
+        prompt: "Choose the correct English translation: 'Enne kui ta koju tuleb, olen ma juba söönud.'",
+        options: [
+          { text: "Before he comes home, I will have eaten.", correct: true },
+          { text: "Before he will come home, I will have eaten.", correct: false },
+          { text: "Before he comes home, I will have been eating.", correct: false },
+          { text: "Before he came home, I have eaten.", correct: false }
+        ],
+        explanation: "Ajaaluses 'Before he comes home' (Present Simple) ja põhilauses lõpetatud tegevus 'I will have eaten' (Future Perfect)."
+      },
+      {
+        id: "s4q2",
+        prompt: "Choose the correct English translation: 'Selleks ajaks, kui me kooli jõuame, on tund juba alanud.'",
+        options: [
+          { text: "By the time we will get to school, the lesson has already started.", correct: false },
+          { text: "By the time we get to school, the lesson will have already started.", correct: true },
+          { text: "By the time we get to school, the lesson will start already.", correct: false },
+          { text: "By the time we got to school, the lesson will have started.", correct: false }
+        ],
+        explanation: "'By the time we get to school' (Present Simple) + 'the lesson will have already started' (Future Perfect)."
+      },
+      {
+        id: "s4q3",
+        prompt: "Choose the correct English translation: 'Selleks ajaks, kui ta oma töö lõpetab, oleme me juba mitu tundi oodanud.'",
+        options: [
+          { text: "By the time he will finish his work, we will have waited for several hours.", correct: false },
+          { text: "By the time he finishes his work, we will wait for several hours.", correct: false },
+          { text: "By the time he finishes his work, we will have been waiting for several hours.", correct: true },
+          { text: "By the time he finished his work, we had been waiting for several hours.", correct: false }
+        ],
+        explanation: "Rõhutatakse kestvust ('mitu tundi' = for several hours) -> Future Perfect Continuous (will have been waiting)."
+      },
+      {
+        id: "s4q4",
+        prompt: "By next September, our English teacher _______ at this school for 25 years.",
+        options: [
+          { text: "will teach", correct: false },
+          { text: "is teaching", correct: false },
+          { text: "will have taught", correct: false },
+          { text: "will have been teaching", correct: true }
+        ],
+        explanation: "'By next September' + 'for 25 years' rõhutab tegevuse kestvust tulevikuhetkeni -> will have been teaching."
+      },
+      {
+        id: "s4q5",
+        prompt: "Please call me after 7 pm — by then, the meeting _______ and I'll be free to talk.",
+        options: [
+          { text: "will be ending", correct: false },
+          { text: "will have ended", correct: true },
+          { text: "ends", correct: false },
+          { text: "will have been ending", correct: false }
+        ],
+        explanation: "'By then' (selleks ajaks) näitab, et koosolek on juba lõppenud -> Future Perfect (will have ended)."
+      }
+    ]
+  }
+];
+const FINAL_QUESTIONS = [
+  {
+    id: "fq1",
+    topic: "Future Simple",
+    prompt: "Somebody is knocking at the front door. — Stay where you are, I _______ who it is.",
+    options: [
+      { text: "will see", correct: true },
+      { text: "am going to see", correct: false },
+      { text: "see", correct: false },
+      { text: "will have seen", correct: false }
+    ],
+    explanation: "Hetkeotsus (on-the-spot decision) rääkimise hetkel -> Future Simple (will see)."
+  },
+  {
+    id: "fq2",
+    topic: "Future Simple",
+    prompt: "I'm afraid the weather _______ very warm tomorrow, so take a jacket.",
+    options: [
+      { text: "isn't being", correct: false },
+      { text: "won't be", correct: true },
+      { text: "doesn't be", correct: false },
+      { text: "won't have been", correct: false }
+    ],
+    explanation: "Ennustus väljendiga 'I'm afraid' ilma füüsilise tõendita -> Future Simple eitav vorm (won't be)."
+  },
+  {
+    id: "fq3",
+    topic: "Future Simple",
+    prompt: "You look exhausted. _______ I make you a cup of herbal tea?",
+    options: [
+      { text: "Will", correct: false },
+      { text: "Do", correct: false },
+      { text: "Am", correct: false },
+      { text: "Shall", correct: true }
+    ],
+    explanation: "Viisakas pakkumine esimeses isikus ('I') -> Shall I make...?"
+  },
+  {
+    id: "fq4",
+    topic: "Be Going To",
+    prompt: "Look at that cyclist riding without holding the handlebars — he _______!",
+    options: [
+      { text: "will fall", correct: false },
+      { text: "is going to fall", correct: true },
+      { text: "falls", correct: false },
+      { text: "will have fallen", correct: false }
+    ],
+    explanation: "Ennustus nähtavate tõendite põhjal praegusel hetkel -> is going to fall."
+  },
+  {
+    id: "fq5",
+    topic: "Be Going To",
+    prompt: "We've already bought the paint and brushes because we _______ the kitchen this weekend.",
+    options: [
+      { text: "will paint", correct: false },
+      { text: "paint", correct: false },
+      { text: "are going to paint", correct: true },
+      { text: "will have painted", correct: false }
+    ],
+    explanation: "Varasemalt tehtud plaan ja kavatsus (vahendid on juba olemas) -> are going to paint."
+  },
+  {
+    id: "fq6",
+    topic: "Be Going To vs. Will",
+    prompt: "A: 'I'm going to move to Tartu in August.' B: 'Really? I _______ help you carry your boxes!'",
+    options: [
+      { text: "will", correct: true },
+      { text: "am going to", correct: false },
+      { text: "am", correct: false },
+      { text: "will have", correct: false }
+    ],
+    explanation: "Spontaanne reaktsioon ja abipakkumine teise inimese plaanile -> will."
+  },
+  {
+    id: "fq7",
+    topic: "Present Continuous",
+    prompt: "I can't meet you tomorrow afternoon because I _______ my dentist at 3:30 pm.",
+    options: [
+      { text: "see", correct: false },
+      { text: "will have seen", correct: false },
+      { text: "am seeing", correct: true },
+      { text: "shall see", correct: false }
+    ],
+    explanation: "Kindel isiklik kokkulepe kindlal kellaajal (aeg on broneeritud) -> Present Continuous (am seeing)."
+  },
+  {
+    id: "fq8",
+    topic: "Present Continuous",
+    prompt: "Everything is booked! Our family _______ to Amsterdam next Friday morning.",
+    options: [
+      { text: "flies", correct: false },
+      { text: "will have flown", correct: false },
+      { text: "shall fly", correct: false },
+      { text: "is flying", correct: true }
+    ],
+    explanation: "Kõik on juba korraldatud (piletid ostetud, kindel kokkulepe) -> Present Continuous (is flying)."
+  },
+  {
+    id: "fq9",
+    topic: "Present Simple",
+    prompt: "Hurry up! The last express train to Narva _______ at 19:45.",
+    options: [
+      { text: "leaves", correct: true },
+      { text: "is leaving", correct: false },
+      { text: "will have left", correct: false },
+      { text: "is going to leave", correct: false }
+    ],
+    explanation: "Ametlik sõiduplaan (timetable) -> Present Simple (leaves)."
+  },
+  {
+    id: "fq10",
+    topic: "Present Simple",
+    prompt: "What time _______ the museum _______ on Sundays?",
+    options: [
+      { text: "is / opening", correct: false },
+      { text: "does / open", correct: true },
+      { text: "will / opened", correct: false },
+      { text: "do / opens", correct: false }
+    ],
+    explanation: "Ametlik lahtiolekuaeg ja ajakava -> Present Simple (does ... open)."
+  },
+  {
+    id: "fq11",
+    topic: "Future Continuous",
+    prompt: "This time tomorrow, we _______ over the Baltic Sea on our way to Stockholm.",
+    options: [
+      { text: "will fly", correct: false },
+      { text: "fly", correct: false },
+      { text: "will be flying", correct: true },
+      { text: "will have flown", correct: false }
+    ],
+    explanation: "Tulevikus kindlal momendil ('This time tomorrow') parajasti toimuv tegevus -> Future Continuous (will be flying)."
+  },
+  {
+    id: "fq12",
+    topic: "Future Continuous",
+    prompt: "_______ you _______ your laptop tonight? If not, may I use it to finish my slides?",
+    options: [
+      { text: "Will / be using", correct: true },
+      { text: "Do / use", correct: false },
+      { text: "Will / used", correct: false },
+      { text: "Have / used", correct: false }
+    ],
+    explanation: "Viisakas küsimus kellegi lähitulevikuplaanide kohta -> Will you be using...?"
+  },
+  {
+    id: "fq13",
+    topic: "Future Continuous",
+    prompt: "Don't worry about the documents — I _______ Laura at our regular Monday meeting, so I'll hand them to her.",
+    options: [
+      { text: "see", correct: false },
+      { text: "will have seen", correct: false },
+      { text: "saw", correct: false },
+      { text: "will be seeing", correct: true }
+    ],
+    explanation: "Tegevus, mis toimub kindlasti tavapärase rutiini tulemusel -> will be seeing."
+  },
+  {
+    id: "fq14",
+    topic: "Future Perfect",
+    prompt: "By the end of this month, I _______ all ten chapters of the textbook.",
+    options: [
+      { text: "will read", correct: false },
+      { text: "will have read", correct: true },
+      { text: "read", correct: false },
+      { text: "am reading", correct: false }
+    ],
+    explanation: "Tegevus on lõpetatud enne teatud tulevikuhetke ('By the end of this month') -> Future Perfect (will have read)."
+  },
+  {
+    id: "fq15",
+    topic: "Future Perfect",
+    prompt: "They _______ repairing the road until next Wednesday because of the heavy rain.",
+    options: [
+      { text: "will have finished", correct: false },
+      { text: "don't finish", correct: false },
+      { text: "won't have finished", correct: true },
+      { text: "aren't finishing", correct: false }
+    ],
+    explanation: "Ajamäärust 'until' kasutatakse Future Perfect vormiga ainult eitavas lauses -> won't have finished."
+  },
+  {
+    id: "fq16",
+    topic: "Future Perfect",
+    prompt: "Call me after 9 pm — by then, the children _______ to sleep and the house will be quiet.",
+    options: [
+      { text: "will have gone", correct: true },
+      { text: "will be going", correct: false },
+      { text: "go", correct: false },
+      { text: "went", correct: false }
+    ],
+    explanation: "'By then' (selleks ajaks) näitab, et tegevus on juba lõppenud -> will have gone."
+  },
+  {
+    id: "fq17",
+    topic: "Future Perfect Continuous",
+    prompt: "By next July, Dr. Kask _______ at Tartu University Hospital for twenty years.",
+    options: [
+      { text: "will work", correct: false },
+      { text: "works", correct: false },
+      { text: "will be worked", correct: false },
+      { text: "will have been working", correct: true }
+    ],
+    explanation: "'By next July' + 'for twenty years' rõhutab kestvust tulevikuhetkeni -> Future Perfect Continuous (will have been working)."
+  },
+  {
+    id: "fq18",
+    topic: "Future Perfect (Stative Verb)",
+    prompt: "Next week, my sister and her husband _______ each other for exactly ten years.",
+    options: [
+      { text: "will have been knowing", correct: false },
+      { text: "will have known", correct: true },
+      { text: "know", correct: false },
+      { text: "will be knowing", correct: false }
+    ],
+    explanation: "'Know' on olekuverb (stative verb), seega ei kasutata -ing vormi, vaid Future Perfect vormi -> will have known."
+  },
+  {
+    id: "fq19",
+    topic: "Time Clause",
+    prompt: "By the time our guests _______, we will have decorated the whole living room.",
+    options: [
+      { text: "will arrive", correct: false },
+      { text: "will have arrived", correct: false },
+      { text: "arrive", correct: true },
+      { text: "arrived", correct: false }
+    ],
+    explanation: "Ajaaluses pärast 'By the time' kasutatakse alati lihtolevikku (Present Simple) -> arrive."
+  },
+  {
+    id: "fq20",
+    topic: "Time Clause & Translation",
+    prompt: "Choose the correct translation: 'Enne kui vihma hakkab sadama, oleme me telgi üles pannud.'",
+    options: [
+      { text: "Before it starts raining, we will have put up the tent.", correct: true },
+      { text: "Before it will start raining, we will have put up the tent.", correct: false },
+      { text: "Before it starts raining, we will have been putting up the tent.", correct: false },
+      { text: "Before it started raining, we have put up the tent.", correct: false }
+    ],
+    explanation: "Ajaaluses 'Before it starts raining' (Present Simple) ja põhilauses lõpetatud tegevus 'we will have put up the tent' (Future Perfect)."
+  }
+];
+
+let currentModule = 0; // 0 = Lesson 1, 1 = Lesson 2, 2 = Final Test
+let lessonSubIdx = [0, 0];
+let lessonPassed = [
+  [false, false, false, false],
+  [false, false, false, false]
+];
+let shuffledOptionsMap = {};
+
+// Final test state
+const TIME_LIMIT_SECONDS = 20 * 60;
+let remainingSeconds = TIME_LIMIT_SECONDS;
+let timerInterval = null;
+let testStarted = false;
+let testSubmitted = false;
+let activeFinalQuestions = [];
+let finalBestScore = null;
+
+function shuffleArray(arr) {
+  const copy = arr.map(item => ({ ...item }));
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getLessonSections(modIdx) {
+  return modIdx === 0 ? LESSON1_SECTIONS : LESSON2_SECTIONS;
+}
+
+function prepareLessonQuestions(modIdx, secIdx, forceReshuffle = false) {
+  const sec = getLessonSections(modIdx)[secIdx];
+  sec.questions.forEach(q => {
+    const key = `m${modIdx}_${q.id}`;
+    if (!shuffledOptionsMap[key] || forceReshuffle) {
+      shuffledOptionsMap[key] = shuffleArray(q.options);
+    }
+  });
+}
+
+function updateTopUI() {
+  for (let m = 0; m < 3; m++) {
+    document.getElementById(`tab-${m}`).classList.toggle("active", currentModule === m);
+  }
+  const p0 = lessonPassed[0].filter(Boolean).length;
+  const p1 = lessonPassed[1].filter(Boolean).length;
+  document.getElementById("tab-badge-0").textContent = p0 === 4 ? "✓ 100%" : `${p0}/4`;
+  document.getElementById("tab-badge-1").textContent = p1 === 4 ? "✓ 100%" : `${p1}/4`;
+  document.getElementById("tab-0").classList.toggle("completed", p0 === 4);
+  document.getElementById("tab-1").classList.toggle("completed", p1 === 4);
+
+  if (finalBestScore !== null) {
+    document.getElementById("tab-badge-2").textContent = `${finalBestScore}/20`;
+    document.getElementById("tab-2").classList.toggle("completed", finalBestScore === 20);
+  }
+
+  const pill = document.getElementById("header-pill");
+  pill.classList.remove("warning", "danger");
+
+  if (currentModule === 0) {
+    pill.textContent = `Lesson 1 Progress: ${p0} / 4 Sections Passed`;
+  } else if (currentModule === 1) {
+    pill.textContent = `Lesson 2 Progress: ${p1} / 4 Sections Passed`;
+  } else {
+    if (testStarted && !testSubmitted) {
+      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const secs = Math.max(0, remainingSeconds) % 60;
+      pill.textContent = `⏱ Time Left: ${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
+      if (remainingSeconds <= 120) pill.classList.add("danger");
+      else if (remainingSeconds <= 300) pill.classList.add("warning");
+    } else if (finalBestScore !== null) {
+      pill.textContent = `Final Test Score: ${finalBestScore} / 20 (${Math.round((finalBestScore/20)*100)}%)`;
+    } else {
+      pill.textContent = `Final Test: 20 Questions · 20:00`;
+    }
+  }
+}
+
+function switchModule(modIdx) {
+  currentModule = modIdx;
+  if (modIdx === 0 || modIdx === 1) {
+    renderLessonModule(modIdx, lessonSubIdx[modIdx]);
+  } else {
+    renderFinalModule();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== RENDER LESSON 1 OR 2 ====================
+function renderLessonModule(modIdx, secIdx) {
+  lessonSubIdx[modIdx] = secIdx;
+  prepareLessonQuestions(modIdx, secIdx, false);
+  const sections = getLessonSections(modIdx);
+  const sec = sections[secIdx];
+  const letters = ["A", "B", "C", "D"];
+
+  let stepperHtml = `<div class="stepper">`;
+  sections.forEach((s, idx) => {
+    const isPassed = lessonPassed[modIdx][idx];
+    const isActive = idx === secIdx;
+    const shortName = s.title.replace(/^\d+\.\s*/, "").split("(")[0].trim();
+    stepperHtml += `
+      <button class="step-btn ${isActive ? "active" : ""} ${isPassed ? "passed" : ""}" onclick="renderLessonModule(${modIdx}, ${idx})">
+        <div class="step-num"><span>Section ${idx + 1}</span><span>${isPassed ? "✓ 100%" : "5 Qs"}</span></div>
+        <div class="step-title">${shortName}</div>
+      </button>
+    `;
+  });
+  stepperHtml += `</div>`;
+
+  let questionsHtml = "";
+  sec.questions.forEach((q, qIdx) => {
+    const key = `m${modIdx}_${q.id}`;
+    const opts = shuffledOptionsMap[key];
+    let optsHtml = "";
+    opts.forEach((opt, oIdx) => {
+      optsHtml += `
+        <label class="option-label">
+          <input type="radio" name="${key}" value="${oIdx}">
+          <span><strong>${letters[oIdx]}.</strong> ${opt.text}</span>
+        </label>
+      `;
+    });
+    questionsHtml += `
+      <div class="question-item" id="card-${key}">
+        <div class="q-prompt">${qIdx + 1}. ${q.prompt}</div>
+        <div class="options-list">${optsHtml}</div>
+        <div class="q-feedback" id="fb-${key}"></div>
+      </div>
+    `;
+  });
+
+  const alreadyPassedMsg = lessonPassed[modIdx][secIdx]
+    ? `<div class="result-banner pass visible">✓ You have already achieved 100% (5/5) on this section! You may practise again anytime.</div>`
+    : `<div class="result-banner" id="quiz-banner"></div>`;
+
+  const nextAction = secIdx < 3
+    ? `<button class="btn btn-primary" onclick="renderLessonModule(${modIdx}, ${secIdx + 1})">Next Section →</button>`
+    : (modIdx === 0
+        ? `<button class="btn btn-success" onclick="switchModule(1)">Proceed to Lesson 2 →</button>`
+        : `<button class="btn btn-success" onclick="switchModule(2)">Proceed to Final Test →</button>`);
+
+  document.getElementById("workspace").innerHTML = `
+    ${stepperHtml}
+    <div class="card">
+      <div class="section-badge">Lesson ${modIdx + 1} · Section ${secIdx + 1} of 4</div>
+      <h2>${sec.title}</h2>
+      <div class="et-subtitle">${sec.etTitle}</div>
+      ${sec.studyHtml}
+    </div>
+
+    <div class="card">
+      <div class="quiz-header">
+        <div>
+          <span class="section-badge" style="background:#f0fdfa; color:#0f766e; border-color:#99f6e4;">Practice Test · 5 Sentences</span>
+          <h3>Section ${secIdx + 1} Self-Check Test</h3>
+        </div>
+        <div class="quiz-meta">Pass requirement: <strong>100% (5/5)</strong> · Options shuffled</div>
+      </div>
+      <div>${questionsHtml}</div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" onclick="submitLessonQuiz(${modIdx}, ${secIdx})">Check Answers (Kontrolli vastuseid)</button>
+        <button class="btn btn-secondary" onclick="retryLessonQuiz(${modIdx}, ${secIdx})">Shuffle &amp; Try Again (Sega ja proovi uuesti)</button>
+      </div>
+      ${alreadyPassedMsg}
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-secondary" ${secIdx === 0 ? "disabled style='opacity:0.5'" : ""} onclick="renderLessonModule(${modIdx}, ${secIdx - 1})">← Previous Section</button>
+      ${nextAction}
+    </div>
+  `;
+
+  updateTopUI();
+}
+
+function submitLessonQuiz(modIdx, secIdx) {
+  const sec = getLessonSections(modIdx)[secIdx];
+  let unanswered = 0;
+  sec.questions.forEach(q => {
+    const key = `m${modIdx}_${q.id}`;
+    if (!document.querySelector(`input[name="${key}"]:checked`)) unanswered++;
+  });
+  if (unanswered > 0) {
+    alert(`Palun vasta kõigile 5 küsimusele enne kontrollimist! (${unanswered} remaining)`);
+    return;
+  }
+
+  let correctCount = 0;
+  sec.questions.forEach(q => {
+    const key = `m${modIdx}_${q.id}`;
+    const selected = document.querySelector(`input[name="${key}"]:checked`);
+    const chosenIdx = parseInt(selected.value, 10);
+    const isCorrect = shuffledOptionsMap[key][chosenIdx].correct === true;
+    const card = document.getElementById(`card-${key}`);
+    const fb = document.getElementById(`fb-${key}`);
+
+    card.classList.remove("q-correct", "q-incorrect");
+    fb.classList.remove("ok", "bad");
+    fb.classList.add("visible");
+
+    if (isCorrect) {
+      correctCount++;
+      card.classList.add("q-correct");
+      fb.classList.add("ok");
+      fb.innerHTML = `✓ Õige! (Correct!) — ${q.explanation}`;
+    } else {
+      card.classList.add("q-incorrect");
+      fb.classList.add("bad");
+      fb.innerHTML = `✗ Vale. (Incorrect.) — ${q.explanation}`;
+    }
+  });
+
+  if (correctCount === 5) {
+    lessonPassed[modIdx][secIdx] = true;
+  }
+  updateTopUI();
+
+  const banner = document.getElementById("quiz-banner") || document.querySelector(".result-banner");
+  banner.classList.remove("pass", "fail");
+  banner.classList.add("visible");
+  if (correctCount === 5) {
+    banner.classList.add("pass");
+    banner.innerHTML = `🎉 Suurepärane! Tulemus: 5 / 5 (100%). See osa on edukalt läbitud!`;
+  } else {
+    banner.classList.add("fail");
+    banner.innerHTML = `Tulemus: ${correctCount} / 5 (${correctCount * 20}%). Edasipääsuks on vaja 100% (5/5). Vaata selgitusi ja klõpsa "Shuffle & Try Again"!`;
+  }
+}
+
+function retryLessonQuiz(modIdx, secIdx) {
+  prepareLessonQuestions(modIdx, secIdx, true);
+  renderLessonModule(modIdx, secIdx);
+}
+
+// ==================== RENDER FINAL TIMED TEST ====================
+function renderFinalModule() {
+  if (!testStarted) {
+    document.getElementById("workspace").innerHTML = `
+      <div class="card intro-box">
+        <h2>Future Tenses: Final Mixed Review Test</h2>
+        <p style="color:#475569; max-width:600px; margin:0 auto;">
+          Ready to test all 7 future forms and time clauses? Once you click <strong>Start 20-Minute Test</strong>, a <strong>20-minute countdown</strong> begins and auto-submits when time runs out.
+        </p>
+        <div class="rules-grid">
+          <div class="rule-tile"><strong>20 Questions</strong><span>All 7 future forms &amp; time clauses</span></div>
+          <div class="rule-tile"><strong>20 Minutes</strong><span>Auto-submits at 00:00</span></div>
+          <div class="rule-tile"><strong>Shuffled</strong><span>Random question &amp; A–D option order</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="startFinalTest()">Start 20-Minute Test (Alusta testi)</button>
+      </div>
+    `;
+    updateTopUI();
+    return;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  let qHtml = "";
+  activeFinalQuestions.forEach((q, idx) => {
+    let optsHtml = "";
+    q.shuffledOptions.forEach((opt, oIdx) => {
+      optsHtml += `
+        <label class="option-label">
+          <input type="radio" name="${q.id}" value="${oIdx}" onchange="updateFinalCounter()">
+          <span><strong>${letters[oIdx]}.</strong> ${opt.text}</span>
+        </label>
+      `;
+    });
+    qHtml += `
+      <div class="question-item" id="card-${q.id}">
+        <div class="q-top">
+          <div class="q-prompt">${idx + 1}. ${q.prompt}</div>
+          <span class="q-tag">${q.topic}</span>
+        </div>
+        <div class="options-list">${optsHtml}</div>
+        <div class="q-feedback" id="fb-${q.id}"></div>
+      </div>
+    `;
+  });
+
+  document.getElementById("workspace").innerHTML = `
+    <div class="card">
+      <div class="quiz-header">
+        <div>
+          <h2>Mixed Final Assessment — 20 Sentences</h2>
+          <div class="quiz-meta">Questions &amp; answer choices (A–D) are shuffled</div>
+        </div>
+        <div class="quiz-meta" id="final-counter">Answered: 0 / 20</div>
+      </div>
+      <div>${qHtml}</div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="final-submit-btn" onclick="submitFinalTest(false)">Submit Test (Esita test)</button>
+        <button class="btn btn-secondary" id="final-retry-btn" style="display:none;" onclick="resetFinalTest()">Take New Shuffled Attempt (Uus katse)</button>
+      </div>
+      <div class="result-banner" id="final-banner"></div>
+    </div>
+  `;
+  updateTopUI();
+}
+
+function startFinalTest() {
+  testStarted = true;
+  testSubmitted = false;
+  remainingSeconds = TIME_LIMIT_SECONDS;
+  activeFinalQuestions = shuffleArray(FINAL_QUESTIONS).map(q => ({
+    ...q,
+    shuffledOptions: shuffleArray(q.options)
+  }));
+  renderFinalModule();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    updateTopUI();
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitFinalTest(true);
+    }
+  }, 1000);
+}
+
+function updateFinalCounter() {
+  let ans = 0;
+  activeFinalQuestions.forEach(q => {
+    if (document.querySelector(`input[name="${q.id}"]:checked`)) ans++;
+  });
+  const el = document.getElementById("final-counter");
+  if (el) el.textContent = `Answered: ${ans} / 20`;
+}
+
+function submitFinalTest(isAuto) {
+  if (testSubmitted) return;
+  if (!isAuto) {
+    let unanswered = 0;
+    activeFinalQuestions.forEach(q => {
+      if (!document.querySelector(`input[name="${q.id}"]:checked`)) unanswered++;
+    });
+    if (unanswered > 0) {
+      alert(`Palun vasta kõigile 20 küsimusele enne esitamist! (${unanswered} remaining)`);
+      return;
+    }
+  }
+
+  testSubmitted = true;
+  if (timerInterval) clearInterval(timerInterval);
+
+  let correctCount = 0;
+  activeFinalQuestions.forEach(q => {
+    const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+    const card = document.getElementById(`card-${q.id}`);
+    const fb = document.getElementById(`fb-${q.id}`);
+    fb.classList.add("visible");
+    document.querySelectorAll(`input[name="${q.id}"]`).forEach(inp => inp.disabled = true);
+
+    if (selected) {
+      const chosenIdx = parseInt(selected.value, 10);
+      const isCorrect = q.shuffledOptions[chosenIdx].correct === true;
+      if (isCorrect) {
+        correctCount++;
+        card.classList.add("q-correct");
+        fb.classList.add("ok");
+        fb.innerHTML = `✓ Õige! (Correct!) — ${q.explanation}`;
+      } else {
+        card.classList.add("q-incorrect");
+        fb.classList.add("bad");
+        fb.innerHTML = `✗ Vale. (Incorrect.) — ${q.explanation}`;
+      }
+    } else {
+      card.classList.add("q-incorrect");
+      fb.classList.add("bad");
+      fb.innerHTML = `✗ Vastamata (Aeg sai läbi / Time expired). — ${q.explanation}`;
+    }
+  });
+
+  if (finalBestScore === null || correctCount > finalBestScore) {
+    finalBestScore = correctCount;
+  }
+  updateTopUI();
+
+  document.getElementById("final-submit-btn").style.display = "none";
+  document.getElementById("final-retry-btn").style.display = "inline-block";
+
+  const banner = document.getElementById("final-banner");
+  const percent = Math.round((correctCount / 20) * 100);
+  const isPassed = correctCount === 20;
+  banner.classList.add("visible", isPassed ? "pass" : "fail");
+  const prefix = isAuto ? "⏰ Aeg sai täis! (Time's up!) " : "";
+  banner.innerHTML = isPassed
+    ? `${prefix}🎉 Palju õnne! Tulemus: 20 / 20 (100%)!`
+    : `${prefix}Tulemus: ${correctCount} / 20 (${percent}%). Vaata selgitusi või klõpsa "Take New Shuffled Attempt", et uuesti proovida.`;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetFinalTest() {
+  testStarted = false;
+  testSubmitted = false;
+  renderFinalModule();
+}
+
+window.addEventListener("load", function() {
+  renderLessonModule(0, 0);
+});
+</script>
+</body>
+</html>
